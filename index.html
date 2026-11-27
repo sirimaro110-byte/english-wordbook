@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b52">
+  <title>英単語帳 | Reading 1・2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">ENGLISH VOCABULARY</div>
+      <h1>英単語帳</h1>
+      <p>Reading 1・Reading 2 の重要単語を覚えよう</p>
+      <div class="stats">
+        <div><strong id="totalCount">0</strong><span>収録単語</span></div>
+        <div><strong id="learnedCount">0</strong><span>覚えた単語</span></div>
+        <div><strong id="progressPercent">0%</strong><span>達成率</span></div>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="学習モード">
+      <button class="tab active" data-mode="cards">単語一覧</button>
+      <button class="tab" data-mode="flash">カード学習</button>
+      <button class="tab" data-mode="quiz">4択クイズ</button>
+    </nav>
+
+    <section id="listMode" class="mode">
+      <div class="toolbar">
+        <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="英単語・日本語で検索"></label>
+        <select id="sectionFilter" aria-label="範囲">
+          <option value="all">すべての範囲</option>
+          <option value="Reading 1">Reading 1</option>
+          <option value="Reading 2">Reading 2</option>
+        </select>
+        <select id="sortFilter" aria-label="並び順">
+          <option value="default">掲載順</option>
+          <option value="az">英語 A→Z</option>
+          <option value="learned">未習得を先に</option>
+        </select>
+      </div>
+      <div class="result-line"><span id="resultCount"></span><button id="resetLearned" class="text-button">学習記録をリセット</button></div>
+      <div id="wordList" class="word-list"></div>
+      <p id="emptyMessage" class="empty hidden">該当する単語がありません。</p>
+    </section>
+
+    <section id="flashMode" class="mode hidden">
+      <div class="study-head"><span id="flashSection" class="pill">Reading 1</span><span id="flashCounter">1 / 1</span></div>
+      <p class="hint">カードをタップすると意味が表示されます</p>
+      <button id="flashCard" class="flash-card">
+        <span id="flashPart" class="part-label"></span>
+        <strong id="flashWord">access</strong>
+        <span id="flashMeaning" class="flash-meaning">タップして答えを見る</span>
+      </button>
+      <div class="flash-actions">
+        <button id="prevFlash" class="secondary">← 前へ</button>
+        <button id="markFlash" class="primary">覚えた！</button>
+        <button id="nextFlash" class="secondary">次へ →</button>
+      </div>
+      <button id="shuffleFlash" class="text-button centered">順番をシャッフル</button>
+    </section>
+
+    <section id="quizMode" class="mode hidden">
+      <div class="quiz-top"><span class="pill" id="quizSection">Reading 1</span><span id="quizScore">正解 0 / 0</span></div>
+      <div class="quiz-card">
+        <div class="quiz-label" id="quizDirection">次の英単語の意味は？</div>
+        <h2 id="quizQuestion">access</h2>
+        <div id="quizChoices" class="choices"></div>
+        <p id="quizFeedback" class="feedback" aria-live="polite"></p>
+        <button id="nextQuestion" class="primary full" disabled>次の問題へ</button>
+      </div>
+      <button id="restartQuiz" class="text-button centered">クイズを最初から</button>
+    </section>
+    <footer>掲載内容：送ってもらった教科書の写真に写っている単語・熟語</footer>
+  </main>
+  <script src="words.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
